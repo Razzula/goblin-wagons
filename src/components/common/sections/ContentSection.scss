@@ -28,12 +28,6 @@
     line-height: 1.6;
 }
 
-.contentSectionActions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
 .envelope {
     border-radius: var(--radius-md);
     padding: 1rem;
@@ -45,7 +39,7 @@
     align-items: flex-start;
 }
 
-.envelopeSummary {
+.envelopeContent {
     margin-top: 0.3rem;
     margin-bottom: 0;
 }
@@ -133,7 +127,7 @@
     }
 }
 
-.cardSummary {
+.cardContent {
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.5;

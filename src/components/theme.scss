@@ -67,3 +67,14 @@ a:hover {
 .siteSocialLink:hover {
     border-bottom: var(--link-hover) 1px solid;
 }
+
+.button {
+    border: var(--text-primary) 1px solid;
+}
+
+// ---- EXAMPLE ----------------------
+.cardTitle {
+    color: var(--card-colour);
+}
+// -----------------------------------
+

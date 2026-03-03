@@ -105,9 +105,16 @@ button:focus-visible {
 .button {
     padding: 0.2rem 0.5rem;
     border-radius: 999px;
+    cursor: pointer;
     
     transition:
         opacity 300ms ease,
         border-color 500ms ease,
         background-color 300ms ease;
+}
+
+.button:hover {
+    a {
+        text-decoration: underline;
+    }
 }

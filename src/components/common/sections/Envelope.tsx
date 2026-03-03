@@ -1,4 +1,5 @@
 import { CardItem } from '../../../config';
+import CTA from '../CTA';
 import { Tag } from './ContentSection';
 
 type EnvelopeProps = {
@@ -46,7 +47,7 @@ export default function Envelope({
                             </div>
                         ) : null
                     }
-                    <p className='envelopeSummary'>{envelope.summary}</p>
+                    <p className='envelopeContent'>{envelope.content}</p>
                 </div>
             </div>
 
@@ -68,6 +69,19 @@ export default function Envelope({
                     </ul>
                 </details>
             }
+
+            {envelope.ctas && envelope.ctas.length > 0 &&
+                <div className='ctas'>
+                    {
+                        envelope.ctas.map(cta =>
+                            <CTA
+                                {...cta}
+                            />
+                        )
+                    }
+                </div>
+            }
+
         </div>
     );
 }

@@ -6,7 +6,6 @@ import SiteFooter from './common/layout/SiteFooter'
 import Container from './common/layout/Container'
 import HeroSection from './common/sections/HeroSection'
 import ContentSection from './common/sections/ContentSection'
-import { handleScroll } from '../utils/common'
 
 import './App.scss'
 
@@ -34,7 +33,6 @@ function App(): ReactNode {
 
             <div id='appRoot'>
                 <SiteHeader
-                    scrollTo={handleScroll}
                     sticky={true}
 
                     siteName={siteConfig.siteName}
@@ -49,14 +47,12 @@ function App(): ReactNode {
                             ? (
                                 <HeroSection
                                     {...section}
-                                    scrollTo={handleScroll}
                                 />
                             )
                             : (
                                 <Container key={section.id}>
                                     <ContentSection
                                         {...section}
-                                        scrollTo={handleScroll}
                                     />
                                 </Container>
                             )

@@ -1,8 +1,9 @@
-import LiteYouTubeEmbed from 'react-lite-youtube-embed'
-import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css'
+import LiteYouTubeEmbed from 'react-lite-youtube-embed';
+import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css';
 
 import { CardItem } from '../../../config';
 import { Tag } from './ContentSection';
+import CTA from '../CTA';
 
 type CardProps = {
     card: CardItem;
@@ -17,8 +18,18 @@ export default function Card({
         return tagsToRender;
     }
 
+    const title = (card.imageTitle
+        ? <img src={card.imageTitle} />
+        : card.title
+    );
+
     return (
-        <article key={card.title} className='card'>
+        <article
+            key={card.title} className='card'
+            style={{
+                ['--card-colour' as any]: card.colour,
+            }}
+        >
             <div className='cardTop'>
                 <span>
                     <img
@@ -36,9 +47,9 @@ export default function Card({
                                     target={card.external ? '_blank' : undefined}
                                     rel={card.external ? 'noreferrer' : undefined}
                                 >
-                                    {card.title}
+                                    {title}
                                 </a>
-                            ) : card.title}
+                            ) : title}
                         </h3>
                         {card.subtitle &&
                             <span className='skillTagline'>• {card.subtitle}</span>
@@ -72,7 +83,7 @@ export default function Card({
                                 title={`${card.title} preview`}
                                 loading='lazy'
                                 referrerPolicy='no-referrer'
-                                sandbox=''
+                                sandbox='allow-scripts'
                                 tabIndex={-1}
                                 aria-hidden='true'
                             />
@@ -93,7 +104,11 @@ export default function Card({
                     }
                 </div>
             }
-            <p className='cardSummary'>{card.summary}</p>
+            {card.content && card.content.length > 0 &&
+                card.content.map(c =>
+                    <p className='cardContent'>{c}</p>
+                )
+            }
 
             {card.bullets && card.bullets.length > 0 &&
                 <ul className='envelopeBullets'>
@@ -113,6 +128,19 @@ export default function Card({
                     </ul>
                 </details>
             }
+
+            {card.ctas && card.ctas.length > 0 &&
+                <div className='ctas'>
+                    {
+                        card.ctas.map(cta =>
+                            <CTA
+                                {...cta}
+                            />
+                        )
+                    }
+                </div>
+            }
+
         </article>
     );
 }

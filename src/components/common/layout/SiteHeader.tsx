@@ -1,10 +1,11 @@
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react';
 
-import { Link, NavItem } from '../../../config'
-import ThemeButton from '../theme/ThemeButton'
+import { Link, NavItem } from '../../../config';
+import ThemeButton from '../theme/ThemeButton';
+import { handleScroll } from '../../../utils/common';
+import { SVGIcon } from '../SVGIcon';
 
-import './SiteHeader.scss'
-import { SVGIcon } from '../SVGIcon'
+import './SiteHeader.scss';
 
 type HeaderProps = {
     siteName: string,
@@ -12,14 +13,11 @@ type HeaderProps = {
     navItems: NavItem[],
     links: Link[],
 
-    scrollTo: (e: React.MouseEvent<HTMLElement, MouseEvent>, id: string, offset?: number) => void,
-
     sticky: boolean,
 }
 
 export default function SiteHeader({
     siteName, siteLogo, navItems, links,
-    scrollTo,
     sticky = true,
 }: HeaderProps): ReactNode {
 
@@ -37,13 +35,13 @@ export default function SiteHeader({
             <div className='container siteHeaderInner'>
                 <div
                     className='siteHeaderLeft clickable'
-                    onClick={(e) => scrollTo(e, 'hero')}
+                    onClick={(e) => handleScroll(e, 'hero')}
                 >
                     <span
                         className={`needle ${atTop ? 'south' : 'north'}`}
                         onClick={(e) => {
                             e.stopPropagation();
-                            scrollTo(e, atTop ? 'footer' : 'hero');
+                            handleScroll(e, atTop ? 'footer' : 'hero');
                         }}
                         aria-label={atTop ? 'Jump to footer' : 'Back to top'}
                         role='button'
@@ -92,7 +90,7 @@ export default function SiteHeader({
                         {navItems.map(item => (
                             <a
                                 key={item.id} className='siteNavLink' href='#'
-                                onClick={(e) => scrollTo(e, item.id)}
+                                onClick={(e) => handleScroll(e, item.id)}
                             >
                                 {item.label}
                             </a>

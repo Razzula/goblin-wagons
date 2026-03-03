@@ -1,16 +1,15 @@
 import { ReactNode } from 'react'
 
 import { SectionConfig } from '../../../config';
+import CTA from '../CTA';
 
 import './HeroSection.scss'
 
 type HeroProps = SectionConfig & {
-    scrollTo: (e: React.MouseEvent<HTMLElement, MouseEvent>, id: string, offset?: number) => void,
 }
 
 export default function HeroSection({
-    title, subtitle, content, cta,
-    scrollTo,
+    title, subtitle, content, ctas,
 }: HeroProps): ReactNode {
     return (
         <section className='hero' id='hero'>
@@ -36,19 +35,18 @@ export default function HeroSection({
                     )
                 }
 
-                {cta ? (
-                    <div className='heroActions'>
-                        <a
-                            className={cta.type}
-                            href={cta.external === true ? cta.href : '#'}
-                            target={cta.external ? '_blank' : undefined}
-                            rel={cta.external ? 'noreferrer' : undefined}
-                            onClick={!cta.external ? (e) => scrollTo(e, cta.href) : () => { }}
-                        >
-                            {cta.label}
-                        </a>
+                {ctas && ctas.length > 0 &&
+                    <div className='ctas'>
+                        {
+                            ctas.map(cta =>
+                                <CTA
+                                    {...cta}
+                                />
+                            )
+                        }
                     </div>
-                ) : null}
+                }
+
             </div>
         </section>
     )

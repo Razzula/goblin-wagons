@@ -3,9 +3,10 @@ export type NavItem = {
     id: string,
 }
 
-export type CTA = {
+export type CTAItem = {
     label: string,
-    type: string,
+    icon?: { src: string, placement: 'pre' | 'inner', },
+    type: 'href' | 'button',
     href: string,
     external?: boolean,
 }
@@ -13,14 +14,21 @@ export type CTA = {
 export type CardItem = {
     id?: string,
     title: string,
+    imageTitle?: string,
     subtitle?: string;
     logo?: string,
-    href?: string,
-    external?: boolean,
-    summary: string,
+
+    content?: (JSX.Element | string)[],
     bullets?: string[],
     extra?: string[],
     tags?: { major: string[], minor?: string[], },
+
+    colour?: string;
+    secondaryImage?: string;
+    
+    href?: string,
+    external?: boolean,
+    ctas?: CTAItem[],
     preview?: { type: 'iframe' | 'img' | 'youtube', src: string, },
 
     period?: string,
@@ -37,8 +45,8 @@ export type SectionConfig = {
         isMobile?: number,
     },
     cards?: CardItem[],
-    content?: string[],
-    cta?: CTA,
+    content?: (JSX.Element | string)[],
+    ctas?: CTAItem[],
 }
 
 export type Link = {

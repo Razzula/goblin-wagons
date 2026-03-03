@@ -1,27 +1,26 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 
-import Card from './Card'
-import Envelope from './Envelope'
-import { getSymbolURL } from '../../symbols'
-import { SectionConfig } from '../../../config'
+import Card from './Card';
+import Envelope from './Envelope';
+import { getSymbolURL } from '../../symbols';
+import { SectionConfig } from '../../../config';
+import CTA from '../CTA';
 
-import './ContentSection.scss'
+import './ContentSection.scss';
 
 type ContentSectionProps = SectionConfig & {
-    scrollTo: (e: React.MouseEvent<HTMLElement, MouseEvent>, id: string, offset?: number) => void,
 }
 
 export default function ContentSection({
     id, title,
     type, classification,
     maxCards,
-    content, cards, cta,
-    scrollTo,
+    content, cards, ctas,
 }: ContentSectionProps): ReactNode {
 
     const cardsToRender =
         cards
-        ?.slice(0, getMaxCards(maxCards, cards.length)) ?? [];
+            ?.slice(0, getMaxCards(maxCards, cards.length)) ?? [];
 
     function getMaxCards(
         maxCards: SectionConfig['maxCards'] | undefined,
@@ -72,19 +71,17 @@ export default function ContentSection({
                         }
                     </div>
                 }
-                {cta ? (
-                    <div className='contentSectionActions'>
-                        <a
-                            className={cta.type}
-                            href={cta.external === true ? cta.href : '#'}
-                            target={cta.external ? '_blank' : undefined}
-                            rel={cta.external ? 'noreferrer' : undefined}
-                            onClick={!cta.external ? (e) => scrollTo(e, cta.href) : () => { }}
-                        >
-                            {cta.label}
-                        </a>
+                {ctas && ctas.length > 0 &&
+                    <div className='ctas'>
+                        {
+                            ctas.map(cta =>
+                                <CTA
+                                    {...cta}
+                                />
+                            )
+                        }
                     </div>
-                ) : null}
+                }
             </div>
         </section>
     )
