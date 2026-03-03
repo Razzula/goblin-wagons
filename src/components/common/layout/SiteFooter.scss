@@ -1,0 +1,102 @@
+/* layout/SiteFooter.scss */
+/* Structural wrapper only. No colours or decorative styling. */
+
+.siteFooter {
+    width: 100%;
+
+    background-color: var(--footer-background);
+}
+
+.siteFooterInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    padding-block: 2rem;
+}
+
+.siteFooterLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem !important;
+}
+
+.siteFooterCopyright {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.siteFooterRight {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    flex-wrap: wrap;
+}
+
+.siteFooterLink {
+    display: inline-flex;
+    align-items: center;
+
+    font-size: 0.9rem;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.icon {
+    display: block;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0.2rem;
+}
+
+.accreditation.row {
+    gap: 0.5rem !important;
+}
+
+.accreditation.column {
+    gap: 0rem !important;
+}
+
+.accreditation:hover {
+    cursor: pointer;
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+.creditTitle {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.creditIcon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    float: right;
+}
+
+.creditSecondary {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+    .siteFooterInner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .siteFooterRight {
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+}

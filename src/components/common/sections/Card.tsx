@@ -1,0 +1,118 @@
+import LiteYouTubeEmbed from 'react-lite-youtube-embed'
+import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css'
+
+import { CardItem } from '../../../config';
+import { Tag } from './ContentSection';
+
+type CardProps = {
+    card: CardItem;
+}
+
+export default function Card({
+    card,
+}: CardProps): JSX.Element {
+
+    function getTagsToRender(tags: CardItem['tags']): string[] {
+        const tagsToRender: string[] = tags?.major ? [...tags.major, ...tags.minor ?? []] : [];
+        return tagsToRender;
+    }
+
+    return (
+        <article key={card.title} className='card'>
+            <div className='cardTop'>
+                <span>
+                    <img
+                        src={card.logo}
+                        alt={`${card.title} icon`}
+                        className='cardIcon'
+                        fetchPriority='low'
+                        loading='lazy'
+                    />
+                    <span className='cardHeader'>
+                        <h3 className='cardTitle'>
+                            {card.href ? (
+                                <a
+                                    href={card.href}
+                                    target={card.external ? '_blank' : undefined}
+                                    rel={card.external ? 'noreferrer' : undefined}
+                                >
+                                    {card.title}
+                                </a>
+                            ) : card.title}
+                        </h3>
+                        {card.subtitle &&
+                            <span className='skillTagline'>• {card.subtitle}</span>
+                        }
+                    </span>
+                    {
+                        getTagsToRender(card.tags).length ? (
+                            <div className='skillTags'>
+                                {getTagsToRender(card.tags).map(t => (
+                                    <Tag tag={t}
+                                    />
+                                ))}
+                            </div>
+                        ) : null
+                    }
+                </span>
+            </div>
+
+            {card.preview &&
+                <div
+                    className='portfolioPreviewWrapper clickable'
+                >
+                    {card.preview.type === 'iframe' &&
+                        <div className='portfolioPreviewWrapper'
+                            role='link'
+                            onClick={() => window.open(card.href, '_blank', 'noopener,noreferrer')}
+                        >
+                            <iframe
+                                src={card.preview.src}
+                                className='portfolioPreview website'
+                                title={`${card.title} preview`}
+                                loading='lazy'
+                                referrerPolicy='no-referrer'
+                                sandbox=''
+                                tabIndex={-1}
+                                aria-hidden='true'
+                            />
+                        </div>
+                    }
+                    {card.preview.type === 'youtube' &&
+                        <LiteYouTubeEmbed
+                            id={card.preview.src}
+                            title='Preview'
+                        />
+                    }
+                    {card.preview.type === 'img' &&
+                        <div>
+                            <img
+                                src={card.preview.src}
+                            />
+                        </div>
+                    }
+                </div>
+            }
+            <p className='cardSummary'>{card.summary}</p>
+
+            {card.bullets && card.bullets.length > 0 &&
+                <ul className='envelopeBullets'>
+                    {card.bullets.map((b, i) => (
+                        <li key={i}>{b}</li>
+                    ))}
+                </ul>
+            }
+
+            {card.extra && card.extra.length > 0 &&
+                <details>
+                    <summary>Additional Details</summary>
+                    <ul className='envelopeBullets'>
+                        {card.extra.map((b, i) => (
+                            <li key={i}>{b}</li>
+                        ))}
+                    </ul>
+                </details>
+            }
+        </article>
+    );
+}

@@ -1,0 +1,161 @@
+/* layout/SiteHeader.scss */
+/* Structural wrapper only. No colours or decorative styling. */
+
+.siteHeader {
+    position: relative;
+    width: 100%;
+
+    background-color: var(--header-background);
+}
+
+.siteHeader.sticky {
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+html,
+body,
+#root,
+#appRoot {
+    overflow: visible;
+}
+
+.siteHeaderInner {
+    display: grid;
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.75rem;
+
+    /* Desktop: left | centre | right */
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'left centre right';
+}
+
+.siteHeaderLeft {
+    grid-area: left;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* logo+brand tight */
+    justify-self: start;
+}
+
+.siteHeaderCentre {
+    grid-area: centre;
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    /* nav+socials in centre */
+    gap: 0.5rem;
+    /* socials very close to nav */
+}
+
+.siteHeaderRight {
+    grid-area: right;
+    justify-self: end;
+    /* theme selector right */
+}
+
+.siteNav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.siteSocials {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+
+.siteLogo {
+    height: 3.5rem;
+    object-fit: contain;
+    padding: 0.5rem;
+}
+
+.siteBrand {
+    display: inline-flex;
+    align-items: center;
+
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.siteNavLink {
+    display: inline-flex;
+    align-items: center;
+
+    text-decoration: none;
+    line-height: 1;
+}
+
+.icon {
+    display: block;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.needle {
+    transition: transform 0.3s ease;
+}
+
+.needle.south:hover {
+    transform: rotate(90deg);
+}
+
+.needle.north:hover {
+    transform: rotate(-90deg);
+}
+
+.siteHeader:hover {
+    .needle.north {
+        transform: rotate(-90deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .siteHeaderInner {
+        padding-top: 0.5rem;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'left right'
+            'centre centre';
+    }
+
+    /* Row 1: logo/brand/socials left, selector right */
+    .siteHeaderLeft {
+        justify-self: start;
+    }
+
+    .siteHeaderRight {
+        justify-self: end;
+    }
+
+    /* Row 2: nav centred */
+    .siteHeaderCentre {
+        justify-self: center;
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .siteNav {
+        justify-content: center;
+        flex-wrap: wrap;
+        padding-bottom: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .siteLogo {
+        height: 2.5rem;
+    }
+}

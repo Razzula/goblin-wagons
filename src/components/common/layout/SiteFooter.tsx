@@ -1,0 +1,75 @@
+import { ReactNode } from 'react'
+
+import { Link, SiteConfig } from '../../../config'
+
+import './SiteFooter.scss'
+import { SVGIcon } from '../SVGIcon'
+
+type FooterProps = {
+    links: Link[];
+    copyright: string;
+    accredit: SiteConfig['accredit'];
+}
+
+export default function SiteFooter({ links, copyright, accredit }: FooterProps): ReactNode {
+    const year = new Date().getFullYear()
+
+    return (
+        <footer id='footer' className='siteFooter'>
+            <div className='container siteFooterInner'>
+                <div className='siteFooterRight left'>
+                    {links.map(link => (
+                        <a
+                            key={link.href}
+                            className='siteFooterLink'
+                            href={link.href}
+                            target={link.external ? '_blank' : undefined}
+                            rel={link.external ? 'noreferrer' : undefined}
+                        >
+                            {link.icon && (
+                                <span className='icon'>
+                                    <SVGIcon
+                                        className='icon'
+                                        src={link.icon}
+                                    />
+                                </span>
+                            )}
+                            {link.label}
+                        </a>
+                    ))}
+                </div>
+
+                <div className='siteFooterLeft row'>
+                    <span className='siteFooterCopyright'>
+                        © {year} {copyright}
+                    </span>
+
+                    {accredit &&
+                        <>
+                            <span>|</span>
+                            <div className='accreditation column'>
+                                <div
+                                    className='accreditation row'
+                                    onClick={() => window.open(accredit.url, '_blank', 'noopener,noreferrer')}
+                                >
+                                    <span className=''>
+                                        <span className='creditTitle'>Built by <a>{accredit.credit}</a></span>
+                                    </span>
+                                    {accredit.icon &&
+                                        <img
+                                            className='creditIcon'
+                                            src='https://www.razzula.uk/favicon.png' alt='Made by Razzula icon'
+                                            fetchPriority='low' loading='lazy'
+                                        />
+                                    }
+                                </div>
+                                <span className='creditSecondary'>{accredit.description}</span>
+                            </div>
+                        </>
+                    }
+                </div>
+
+            </div>
+        </footer>
+    )
+}

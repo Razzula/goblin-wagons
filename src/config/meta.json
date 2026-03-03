@@ -1,0 +1,10 @@
+{
+  "site": "<!--sitename-->",
+  "title": "<!--title-->",
+  "description": "<!--description-->",
+  "url": "<!--url-->",
+  "image": "<!--image-->",
+  "colour": "<!--colour-->",
+  "locale": "en_GB",
+  "robots": "index, follow"
+}
