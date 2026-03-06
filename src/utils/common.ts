@@ -21,7 +21,7 @@ export function scrollTo(id: string, offset = 0) {
     // window.scrollTo({
     //     top,
     //     behavior: 'smooth',
-    // });
+    // });,\n
 }
 
 function scrollToWithEasing(targetY: number, duration = 1000) {

@@ -2,10 +2,19 @@
 /* Structural wrapper only. No colours or decorative styling. */
 
 .siteHeader {
+    display: flex;
     position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+
     width: 100%;
+    z-index: 1000;
 
     background-color: var(--header-background);
+
+    transition: opacity 600ms ease, transform 500ms ease !important;
+    will-change: opacity, transform;
 }
 
 .siteHeader.sticky {
@@ -14,6 +23,24 @@
     left: 0;
     right: 0;
     z-index: 1000;
+}
+
+.siteHeader.phantom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.siteHeader.isHidden {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.siteHeader.isVisible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 html,

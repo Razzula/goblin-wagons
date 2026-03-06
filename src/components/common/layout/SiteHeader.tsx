@@ -8,17 +8,19 @@ import { SVGIcon } from '../SVGIcon';
 import './SiteHeader.scss';
 
 type HeaderProps = {
-    siteName: string,
-    siteLogo?: string,
-    navItems: NavItem[],
-    links: Link[],
+    siteName: string;
+    siteLogo?: string;
+    navItems: NavItem[];
+    links: Link[];
 
-    sticky: boolean,
+    sticky: boolean;
+    hideAtTop: boolean;
 }
 
 export default function SiteHeader({
     siteName, siteLogo, navItems, links,
     sticky = true,
+    hideAtTop = false,
 }: HeaderProps): ReactNode {
 
     const [atTop, setAtTop] = useState(true);
@@ -31,7 +33,14 @@ export default function SiteHeader({
     }, []);
 
     return (
-        <header className={`siteHeader ${sticky ? 'sticky' : ''}`} id='navbar'>
+        <header
+            id='navbar'
+            className={[
+                'siteHeader',
+                sticky ? 'sticky' : '',
+                hideAtTop ? (atTop ? 'phantom isHidden' : 'phantom isVisible') : '',
+            ].filter(Boolean).join(' ')}
+        >
             <div className='container siteHeaderInner'>
                 <div
                     className='siteHeaderLeft clickable'
@@ -82,7 +91,7 @@ export default function SiteHeader({
                             </a>
                         ))}
                     </div>
-                    <span className='right'>|</span>
+                    <span className='divider right'>|</span>
                 </div>
 
                 <div className='siteHeaderCentre left'>

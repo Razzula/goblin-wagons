@@ -34,6 +34,7 @@ function App(): ReactNode {
             <div id='appRoot'>
                 <SiteHeader
                     sticky={true}
+                    hideAtTop={false}
 
                     siteName={siteConfig.siteName}
                     siteLogo={siteConfig.siteLogo}
@@ -42,26 +43,28 @@ function App(): ReactNode {
                 />
 
                 <main id='mainContent'>
-                    {siteConfig.sections.map(section => (
-                        section.type === 'hero'
-                            ? (
-                                <HeroSection
-                                    {...section}
-                                />
-                            )
-                            : (
-                                <Container key={section.id}>
-                                    <ContentSection
+                    <div id='wrapper'>
+                        {siteConfig.sections.map(section => (
+                            section.type === 'hero'
+                                ? (
+                                    <HeroSection
                                         {...section}
                                     />
-                                </Container>
-                            )
-                    ))}
+                                )
+                                : (
+                                    <Container key={section.id}>
+                                        <ContentSection
+                                            {...section}
+                                        />
+                                    </Container>
+                                )
+                        ))}
+                    </div>
                 </main>
 
                 <SiteFooter
                     links={siteConfig.links}
-                    copyright={siteConfig.copyright ?? siteConfig.siteName}
+                    copyright={siteConfig.copyright ?? { 'Content': siteConfig.siteName, 'Website': 'Razzula' }}
                     accredit={siteConfig.accredit}
                 />
             </div>

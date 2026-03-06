@@ -7,6 +7,7 @@ import CTA from '../CTA';
 
 type CardProps = {
     card: CardItem;
+    index: number;
 }
 
 export default function Card({
@@ -19,7 +20,10 @@ export default function Card({
     }
 
     const title = (card.imageTitle
-        ? <img src={card.imageTitle} />
+        ? <img
+            className='imageTitle'
+            src={card.imageTitle}
+        />
         : card.title
     );
 
@@ -33,9 +37,11 @@ export default function Card({
             <div className='cardTop'>
                 <span>
                     <img
+                        className={[
+                            'envelopeLogo',
+                        ].join(' ')}
                         src={card.logo}
                         alt={`${card.title} icon`}
-                        className='cardIcon'
                         fetchPriority='low'
                         loading='lazy'
                     />
@@ -52,7 +58,7 @@ export default function Card({
                             ) : title}
                         </h3>
                         {card.subtitle &&
-                            <span className='skillTagline'>• {card.subtitle}</span>
+                            <span className='skillSubtitle'>• {card.subtitle}</span>
                         }
                     </span>
                     {

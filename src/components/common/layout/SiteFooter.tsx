@@ -7,7 +7,7 @@ import { SVGIcon } from '../SVGIcon'
 
 type FooterProps = {
     links: Link[];
-    copyright: string;
+    copyright: SiteConfig['copyright'];
     accredit: SiteConfig['accredit'];
 }
 
@@ -41,7 +41,21 @@ export default function SiteFooter({ links, copyright, accredit }: FooterProps):
 
                 <div className='siteFooterLeft row'>
                     <span className='siteFooterCopyright'>
-                        © {year} {copyright}
+                        {
+                            copyright && (
+                                <div className='column'
+                                    style={{
+                                        gap: 0,
+                                    }}
+                                >
+                                    {
+                                        Object.entries(copyright).map(c =>
+                                            <span>{c[0]} © {year} {c[1]}</span>
+                                        )
+                                    }
+                                </div>
+                            )
+                        }
                     </span>
 
                     {accredit &&
@@ -53,7 +67,15 @@ export default function SiteFooter({ links, copyright, accredit }: FooterProps):
                                     onClick={() => window.open(accredit.url, '_blank', 'noopener,noreferrer')}
                                 >
                                     <span className=''>
-                                        <span className='creditTitle'>Built by <a>{accredit.credit}</a></span>
+                                        <span className='creditTitle'>{accredit.credit} by {' '}
+                                            <a
+                                                target='_blank'
+                                                rel='noreferrer'
+                                                href={accredit.url}
+                                            >
+                                                {accredit.creditee}
+                                            </a>
+                                        </span>
                                     </span>
                                     {accredit.icon &&
                                         <img

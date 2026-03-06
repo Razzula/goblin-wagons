@@ -5,7 +5,11 @@ import CTA from "../components/common/CTA";
 export const siteConfig: SiteConfig = {
     siteName: '/* sitename */',
     siteLogo: '/favicon.png',
-    copyright: 'Jack Gillespie',
+    copyright: {
+        // 'Content': '...',
+        // 'Website': 'Jack Gillespie',
+        '': 'Jack Gillespie',
+    },
 
     nav: [
         { label: 'razzula.uk', id: 'razzula' },
@@ -132,7 +136,8 @@ export const siteConfig: SiteConfig = {
     ],
 
     accredit: {
-        credit: 'Razzula',
+        creditee: 'Razzula',
+        credit: 'Built',
         url: 'https://razzula.uk',
         // description: 'Freelance Developer',
         icon: 'https://razzula.uk/favicon.png',

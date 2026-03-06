@@ -4,6 +4,7 @@ import { Tag } from './ContentSection';
 
 type EnvelopeProps = {
     envelope: CardItem;
+    index: number;
 }
 
 export default function Envelope({
@@ -17,19 +18,45 @@ export default function Envelope({
         return tagsToRender;
     }
 
+    const title = (envelope.imageTitle
+        ? <img
+            className='imageTitle'
+            src={envelope.imageTitle}
+        />
+        : envelope.title
+    );
+
     return (
-        <div key={id} id={id} className='envelope'>
+        <div
+            key={id} id={id} className='envelope'
+            style={{
+                ['--card-colour' as any]: envelope.colour,
+            }}
+        >
 
             <div className='envelopeHeader'>
 
                 <div>
                     <img
+                        className={[
+                            'envelopeLogo',
+                        ].join(' ')}
                         src={envelope.logo}
                         alt={`${envelope.title} logo`}
-                        className='envelopeLogo'
+                        onClick={() => window.open(envelope.href, '_blank', 'noopener,noreferrer')}
                     />
                     <div className='envelopeMeta'>
-                        <h3 className='envelopeOrg'>{envelope.title}</h3>
+                        <h3 className='envelopeTitle'>
+                            {envelope.href ? (
+                                <a
+                                    href={envelope.href}
+                                    target={envelope.external ? '_blank' : undefined}
+                                    rel={envelope.external ? 'noreferrer' : undefined}
+                                >
+                                    {title}
+                                </a>
+                            ) : title}
+                        </h3>
                         <div className='envelopeRole'>
                             {envelope.subtitle}
                             {envelope.period && (
@@ -47,7 +74,11 @@ export default function Envelope({
                             </div>
                         ) : null
                     }
-                    <p className='envelopeContent'>{envelope.content}</p>
+                    {envelope.content && envelope.content.length > 0 &&
+                        envelope.content.map(c =>
+                            <p className='envelopeContent'>{c}</p>
+                        )
+                    }
                 </div>
             </div>
 

@@ -43,9 +43,11 @@ export default function ContentSection({
 
     return (
         <section className='contentSection' id={id}>
-            <header className='contentSectionHeader'>
-                <h2 className='contentSectionTitle'>{title}</h2>
-            </header>
+            {title &&
+                <header className='contentSectionHeader'>
+                    <h2 className='contentSectionTitle'>{title}</h2>
+                </header>
+            }
 
             <div className='contentSectionBody'>
                 {
@@ -56,15 +58,17 @@ export default function ContentSection({
                 {cards && cards.length > 0 &&
                     <div className={`${type}Grid ${classification}`}>
                         {cardsToRender
-                            .map(card => (type === 'envelopes'
+                            .map((card, i) => (type === 'envelopes'
                                 ? (
                                     <Envelope
                                         envelope={card}
+                                        index={i}
                                     />
                                 )
                                 : (
                                     <Card
                                         card={card}
+                                        index={i}
                                     />
                                 )
                             ))
