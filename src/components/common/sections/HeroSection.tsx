@@ -18,22 +18,22 @@ export default function HeroSection({
                 <div className='banner'>
                     <img
                         className='headshot'
-                        src='/headshot.jpeg' alt={`Headshot of ${title}`}
+                        src='https://razzula.uk/headshot.jpeg' alt={`Headshot of ${title}`}
                     />
                     <h1 className='heroTitle'>{title}</h1>
+                    {subtitle &&
+                        <div id='heroTagline' className='row'>
+                            <h2 className='tagline'>{subtitle}</h2>
+                        </div>
+                    }
+                    {content && content.length > 0 &&
+                        content.map(c =>
+                            <p className='heroSubtitle'>
+                                {c}
+                            </p>
+                        )
+                    }
                 </div>
-                {subtitle &&
-                    <div id='heroTagline' className='row'>
-                        <h2 className='tagline'>{subtitle}</h2>
-                    </div>
-                }
-                {content && content.length > 0 &&
-                    content.map(c =>
-                        <p className='heroSubtitle'>
-                            {c}
-                        </p>
-                    )
-                }
 
                 {ctas && ctas.length > 0 &&
                     <div className='ctas'>

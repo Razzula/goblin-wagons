@@ -37,14 +37,16 @@ export default function Envelope({
             <div className='envelopeHeader'>
 
                 <div>
-                    <img
-                        className={[
-                            'envelopeLogo',
-                        ].join(' ')}
-                        src={envelope.logo}
-                        alt={`${envelope.title} logo`}
-                        onClick={() => window.open(envelope.href, '_blank', 'noopener,noreferrer')}
-                    />
+                    {envelope.logo &&
+                        <img
+                            className={[
+                                'envelopeLogo',
+                            ].join(' ')}
+                            src={envelope.logo}
+                            alt={`${envelope.title} logo`}
+                            onClick={() => window.open(envelope.href, '_blank', 'noopener,noreferrer')}
+                        />
+                    }
                     <div className='envelopeMeta'>
                         <h3 className='envelopeTitle'>
                             {envelope.href ? (

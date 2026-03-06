@@ -36,15 +36,17 @@ export default function Card({
         >
             <div className='cardTop'>
                 <span>
-                    <img
-                        className={[
-                            'envelopeLogo',
-                        ].join(' ')}
-                        src={card.logo}
-                        alt={`${card.title} icon`}
-                        fetchPriority='low'
-                        loading='lazy'
-                    />
+                    {card.logo &&
+                        <img
+                            className={[
+                                'envelopeLogo',
+                            ].join(' ')}
+                            src={card.logo}
+                            alt={`${card.title} icon`}
+                            fetchPriority='low'
+                            loading='lazy'
+                        />
+                    }
                     <span className='cardHeader'>
                         <h3 className='cardTitle'>
                             {card.href ? (
@@ -89,7 +91,7 @@ export default function Card({
                                 title={`${card.title} preview`}
                                 loading='lazy'
                                 referrerPolicy='no-referrer'
-                                sandbox='allow-scripts'
+                                sandbox='allow-scripts allow-same-origin'
                                 tabIndex={-1}
                                 aria-hidden='true'
                             />

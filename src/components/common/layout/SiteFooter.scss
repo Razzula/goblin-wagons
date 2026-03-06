@@ -83,9 +83,21 @@
     float: right;
 }
 
+.creditPreview {
+    width: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
 .creditSecondary {
     font-size: 0.7rem;
     opacity: 0.85;
+}
+
+.Tooltip {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
 @media (max-width: 768px) {

@@ -4,6 +4,7 @@ import { Link, SiteConfig } from '../../../config'
 
 import './SiteFooter.scss'
 import { SVGIcon } from '../SVGIcon'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../widgets/Tooltip'
 
 type FooterProps = {
     links: Link[];
@@ -62,30 +63,41 @@ export default function SiteFooter({ links, copyright, accredit }: FooterProps):
                         <>
                             <span>|</span>
                             <div className='accreditation column'>
-                                <div
-                                    className='accreditation row'
-                                    onClick={() => window.open(accredit.url, '_blank', 'noopener,noreferrer')}
-                                >
-                                    <span className=''>
-                                        <span className='creditTitle'>{accredit.credit} by {' '}
-                                            <a
-                                                target='_blank'
-                                                rel='noreferrer'
-                                                href={accredit.url}
-                                            >
-                                                {accredit.creditee}
-                                            </a>
-                                        </span>
-                                    </span>
-                                    {accredit.icon &&
+                                <Tooltip>
+                                    <TooltipTrigger>
+                                        <div
+                                            className='accreditation row'
+                                            onClick={() => window.open(accredit.url, '_blank', 'noopener,noreferrer')}
+                                        >
+                                            <span className=''>
+                                                <span className='creditTitle'>{accredit.credit} by {' '}
+                                                    <a
+                                                        target='_blank'
+                                                        rel='noreferrer'
+                                                        href={accredit.url}
+                                                    >
+                                                        {accredit.creditee}
+                                                    </a>
+                                                </span>
+                                            </span>
+                                            {accredit.icon &&
+                                                <img
+                                                    className='creditIcon'
+                                                    src='https://www.razzula.uk/favicon.png' alt='Made by Razzula icon'
+                                                    fetchPriority='low' loading='lazy'
+                                                />
+                                            }
+                                        </div>
+                                        <span className='creditSecondary'>{accredit.description}</span>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
                                         <img
-                                            className='creditIcon'
-                                            src='https://www.razzula.uk/favicon.png' alt='Made by Razzula icon'
+                                            className='creditPreview'
+                                            src='https://www.razzula.uk/hero.png' alt='Preview of razzula.uk'
                                             fetchPriority='low' loading='lazy'
                                         />
-                                    }
-                                </div>
-                                <span className='creditSecondary'>{accredit.description}</span>
+                                    </TooltipContent>
+                                </Tooltip>
                             </div>
                         </>
                     }
