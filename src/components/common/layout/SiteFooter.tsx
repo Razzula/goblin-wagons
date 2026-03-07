@@ -51,7 +51,7 @@ export default function SiteFooter({ links, copyright, accredit }: FooterProps):
                                 >
                                     {
                                         Object.entries(copyright).map(c =>
-                                            <span>{c[0]} © {year} {c[1]}</span>
+                                            <span key={c[0]}>{c[0]} © {year} {c[1]}</span>
                                         )
                                     }
                                 </div>
@@ -83,17 +83,17 @@ export default function SiteFooter({ links, copyright, accredit }: FooterProps):
                                             {accredit.icon &&
                                                 <img
                                                     className='creditIcon'
-                                                    src='https://www.razzula.uk/favicon.png' alt='Made by Razzula icon'
+                                                    src='https://razzula.uk/favicon.png' alt='Made by Razzula icon'
                                                     fetchPriority='low' loading='lazy'
                                                 />
                                             }
                                         </div>
-                                        <span className='creditSecondary'>{accredit.description}</span>
+                                        {/* <span className='creditSecondary'>{accredit.blurb}</span> */}
                                     </TooltipTrigger>
                                     <TooltipContent>
                                         <img
                                             className='creditPreview'
-                                            src='https://www.razzula.uk/hero.png' alt='Preview of razzula.uk'
+                                            src='https://razzula.uk/hero.png' alt={accredit.blurb}
                                             fetchPriority='low' loading='lazy'
                                         />
                                     </TooltipContent>

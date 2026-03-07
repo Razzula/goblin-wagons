@@ -23,12 +23,12 @@ export default function HeroSection({
                     <h1 className='heroTitle'>{title}</h1>
                     {subtitle &&
                         <div id='heroTagline' className='row'>
-                            <h2 className='tagline'>{subtitle}</h2>
+                            <h2 className='heroSubtitle'>{subtitle}</h2>
                         </div>
                     }
                     {content && content.length > 0 &&
-                        content.map(c =>
-                            <p className='heroSubtitle'>
+                        content.map((c, i) =>
+                            <p key={i} className='heroContent'>
                                 {c}
                             </p>
                         )
@@ -36,10 +36,10 @@ export default function HeroSection({
                 </div>
 
                 {ctas && ctas.length > 0 &&
-                    <div className='ctas'>
+                    <div className='heroActions ctas'>
                         {
                             ctas.map(cta =>
-                                <CTA
+                                <CTA key={cta.label}
                                     {...cta}
                                 />
                             )

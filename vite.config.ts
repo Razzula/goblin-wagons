@@ -23,9 +23,9 @@ export default defineConfig({
     css: {
         preprocessorOptions: {
             scss: {
-                api: 'modern-compiler', // or 'modern'
+                api: 'modern-compiler',
             },
         },
     },
-    base: '/u/client',
+    base: './', // relative base path for subroute sites
 });

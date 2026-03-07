@@ -1,7 +1,7 @@
 import { SiteConfig } from "../config";
 
 export const siteConfig: SiteConfig = {
-    siteName: '"Web Page" Demo',
+    siteName: 'Web Page Demo',
     siteLogo: 'https://razzula.uk/favicon.png',
     copyright: {
         // 'Content': '...',
@@ -42,7 +42,7 @@ export const siteConfig: SiteConfig = {
             type: 'skills',
             title: 'How can I help?',
             content: [
-                'See related projects and specific examples of work, below.',
+                'See projects and specific examples of work, below.',
             ],
             ctas: [{
                 label: 'Have something in mind? Let’s discuss it.',
@@ -117,13 +117,13 @@ export const siteConfig: SiteConfig = {
                     },
                     preview: {
                         type: 'iframe',
-                        src: 'https://www.razzula.uk/jgillespie.uk/',
+                        src: 'https://razzula.github.io/jgillespie.uk/',
                     },
                 },
                 {
                     title: 'Blood on the Taj Mahal',
                     logo: 'https://razzula.uk/icons/red-minaret.svg',
-                    href: 'https://www.razzula.uk/red-minaret/',
+                    href: 'https://razzula.github.io/red-minaret/',
                     external: true,
                     content: [
                         'A structured digital companion to assist running custom "Blood on the Clocktower" social deduction games smoothly and confidently.',
@@ -142,7 +142,7 @@ export const siteConfig: SiteConfig = {
                     },
                     preview: {
                         type: 'iframe',
-                        src: 'https://www.razzula.uk/red-minaret/',
+                        src: 'https://razzula.github.io/red-minaret/',
                     },
                 },
             ],
@@ -182,7 +182,7 @@ export const siteConfig: SiteConfig = {
                 {
                     title: 'Master Bagel',
                     logo: 'https://razzula.uk/icons/master-bagel.png',
-                    href: 'https://www.razzula.uk/martyn-llewelyn/',
+                    href: 'https://razzula.github.io/martyn-llewelyn/',
                     external: true,
                     subtitle: 'Personal Finance App',
                     content: [
@@ -199,7 +199,7 @@ export const siteConfig: SiteConfig = {
                     },
                     preview: {
                         type: 'iframe',
-                        src: 'https://www.razzula.uk/martyn-llewelyn/',
+                        src: 'https://razzula.github.io/martyn-llewelyn/',
                     },
                 },
                 {
@@ -258,52 +258,6 @@ export const siteConfig: SiteConfig = {
                 },
             ],
         },
-        // {
-        //     id: 'other',
-        //     type: 'cards',
-        //     title: 'Other Sites',
-        //     maxCards: { isMobile: 2, client: 4, server: Infinity, },
-        //     content: [
-        //         'Other sites made using this template:',
-        //     ],
-        //     cards: [
-        //         {
-        //             title: 'jgillespie.uk',
-        //             // imageTitle: 'https://jgillespie.uk/favicon.jpg',
-        //             logo: 'https://jgillespie.uk/favicon.jpg',
-        //             href: 'https://jgillespie.uk/',
-        //             external: true,
-        //             content: [
-        //                 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        //                 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-        //             ],
-        //             tags: {
-        //                 major: ['Built from this template'],
-        //             },
-        //             ctas: [
-        //                 {
-        //                     label: 'Live Site',
-        //                     icon: { src: 'https://jgillespie.uk/favicon.jpg', placement: 'inner', },
-        //                     type: 'button',
-        //                     href: 'https://jgillespie.uk/',
-        //                     external: true,
-        //                 },
-        //                 {
-        //                     label: 'Repo',
-        //                     icon: { src: 'https://github.com/favicon.ico', placement: 'inner', },
-        //                     type: 'button',
-        //                     href: 'https://github.com/Razzula/jgillespie.uk',
-        //                     external: true,
-        //                 },
-        //             ],
-        //             colour: '#5fd941',
-        //             preview: {
-        //                 type: 'iframe',
-        //                 src: 'https://jgillespie.uk/',
-        //             },
-        //         },
-        //     ],
-        // },
     ],
 
     links: [
@@ -329,9 +283,9 @@ export const siteConfig: SiteConfig = {
 
     accredit: {
         creditee: 'Razzula',
-        credit: 'Built',
+        credit: 'Built and Hosted',
         url: 'https://razzula.uk',
-        // description: 'Freelance Developer',
+        blurb: 'Freelance software developer with production experience at CERN, delivering backend systems, data-intensive platforms, and full-stack web applications.',
         icon: 'https://razzula.uk/favicon.png',
     },
 }

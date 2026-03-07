@@ -47,7 +47,7 @@ function App(): ReactNode {
                         {siteConfig.sections.map(section => (
                             section.type === 'hero'
                                 ? (
-                                    <HeroSection
+                                    <HeroSection key={section.id}
                                         {...section}
                                     />
                                 )

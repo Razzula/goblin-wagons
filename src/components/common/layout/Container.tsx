@@ -9,7 +9,9 @@ type ContainerProps = {
 
 export default function Container({ children, className }: ContainerProps): ReactNode {
     return (
-        <div className={['container', className].filter(Boolean).join(' ')}>
+        <div
+            className={['container', className].filter(Boolean).join(' ')}
+        >
             {children}
         </div>
     )

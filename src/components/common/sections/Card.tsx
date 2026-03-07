@@ -39,7 +39,7 @@ export default function Card({
                     {card.logo &&
                         <img
                             className={[
-                                'envelopeLogo',
+                                'cardLogo',
                             ].join(' ')}
                             src={card.logo}
                             alt={`${card.title} icon`}
@@ -60,14 +60,15 @@ export default function Card({
                             ) : title}
                         </h3>
                         {card.subtitle &&
-                            <span className='skillSubtitle'>• {card.subtitle}</span>
+                            <span className='skillTagline'>• {card.subtitle}</span>
                         }
                     </span>
                     {
                         getTagsToRender(card.tags).length ? (
                             <div className='skillTags'>
                                 {getTagsToRender(card.tags).map(t => (
-                                    <Tag tag={t}
+                                    <Tag
+                                        key={t} tag={t}
                                     />
                                 ))}
                             </div>
@@ -113,8 +114,8 @@ export default function Card({
                 </div>
             }
             {card.content && card.content.length > 0 &&
-                card.content.map(c =>
-                    <p className='cardContent'>{c}</p>
+                card.content.map((c, i) =>
+                    <p key={i} className='cardContent'>{c}</p>
                 )
             }
 
@@ -142,6 +143,7 @@ export default function Card({
                     {
                         card.ctas.map(cta =>
                             <CTA
+                                key={cta.label}
                                 {...cta}
                             />
                         )

@@ -56,7 +56,6 @@ export default function SiteHeader({
                         role='button'
                         tabIndex={0}
                     >
-                        {'>'}
                     </span>
                     {
                         siteLogo &&

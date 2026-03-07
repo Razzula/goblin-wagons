@@ -67,7 +67,7 @@ export type SiteConfig = {
         creditee: string;
         credit: string;
         url: string;
-        description?: string;
+        blurb?: string;
         icon?: string;
     };
 }

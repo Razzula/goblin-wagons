@@ -28,6 +28,12 @@
     line-height: 1.6;
 }
 
+.contentSectionActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
 .envelope {
     border-radius: var(--radius-md);
     padding: 1rem;
@@ -66,7 +72,7 @@
     font-weight: 700;
 }
 
-.envelopeRole {
+.envelopeSubtitle {
     font-size: 0.9rem;
     opacity: 0.8;
 }

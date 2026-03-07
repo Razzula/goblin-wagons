@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 import Card from './Card';
 import Envelope from './Envelope';
 import { getSymbolURL } from '../../symbols';
-import { SectionConfig } from '../../../config';
+import { CardItem, SectionConfig } from '../../../config';
 import CTA from '../CTA';
 
 import './ContentSection.scss';
@@ -20,14 +20,17 @@ export default function ContentSection({
 
     const cardsToRender =
         cards
-            ?.slice(0, getMaxCards(maxCards, cards.length)) ?? [];
+            ?.slice(0, getMaxCards(maxCards, cards)) ?? [];
 
     function getMaxCards(
         maxCards: SectionConfig['maxCards'] | undefined,
-        total: number,
+        total?: CardItem[],
     ): number {
+        if (total === undefined) {
+            return Infinity;
+        }
         if (!maxCards) {
-            return total;
+            return total.length;
         }
         const context: 'client' | 'server' = import.meta.env.SSR ? 'server' : 'client';
 
@@ -38,7 +41,7 @@ export default function ContentSection({
             }
         }
 
-        return maxCards[context] ?? total;
+        return maxCards[context] ?? total.length;
     }
 
     return (
@@ -51,8 +54,8 @@ export default function ContentSection({
 
             <div className='contentSectionBody'>
                 {
-                    content?.map(c =>
-                        <p className='contentSectionText'>{c}</p>
+                    content?.map((c, i) =>
+                        <p key={i} className='contentSectionText'>{c}</p>
                     )
                 }
                 {cards && cards.length > 0 &&
@@ -61,12 +64,14 @@ export default function ContentSection({
                             .map((card, i) => (type === 'envelopes'
                                 ? (
                                     <Envelope
+                                        key={card.id ?? card.title}
                                         envelope={card}
                                         index={i}
                                     />
                                 )
                                 : (
                                     <Card
+                                        key={card.id ?? card.title}
                                         card={card}
                                         index={i}
                                     />
@@ -80,6 +85,7 @@ export default function ContentSection({
                         {
                             ctas.map(cta =>
                                 <CTA
+                                    key={cta.label}
                                     {...cta}
                                 />
                             )

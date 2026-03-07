@@ -1,3 +1,7 @@
+.headshot {
+    float: right;
+}
+
 .portfolioPreviewWrapper {
     width: 100%;
     height: 400px;
@@ -5,8 +9,38 @@
     position: relative;
 }
 
-.headshot {
-    float: right;
+.cardsGrid.minor {
+    .cardTitle {
+        font-size: 0.8rem;
+    }
+
+    .portfolioPreviewWrapper {
+        height: 176px;
+        aspect-ratio: 16 / 9;
+    }
+
+    .portfolioPreview.website {
+        width: 333.333%;
+        height: 333.333%;
+        transform: scale(0.3);
+        transform-origin: top left;
+    }
+}
+
+@media (max-width: 700px) {
+    .headshot {
+        width: 10rem;
+    }
+
+    .siteFooterCopyright,
+    .creditTitle {
+        font-size: 0.8rem !important;
+    }
+
+    .siteFooterInner {
+        justify-content: space-between;
+        align-items: center;
+    }
 }
 
 // -----------------------------------

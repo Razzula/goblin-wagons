@@ -59,10 +59,10 @@ export default function Envelope({
                                 </a>
                             ) : title}
                         </h3>
-                        <div className='envelopeRole'>
+                        <div className='envelopeSubtitle'>
                             {envelope.subtitle}
                             {envelope.period && (
-                                <span className='envelopePeriod'> · {envelope.period}</span>
+                                <span className='tagline'> · {envelope.period}</span>
                             )}
                         </div>
                     </div>
@@ -70,21 +70,23 @@ export default function Envelope({
                         getTagsToRender(envelope.tags).length ? (
                             <div className='skillTags'>
                                 {getTagsToRender(envelope.tags).map(t => (
-                                    <Tag tag={t}
+                                    <Tag
+                                        key={t} tag={t}
                                     />
                                 ))}
                             </div>
                         ) : null
                     }
                     {envelope.content && envelope.content.length > 0 &&
-                        envelope.content.map(c =>
-                            <p className='envelopeContent'>{c}</p>
+                        envelope.content.map((c, i) =>
+                            <p key={i} className='envelopeContent'>{c}</p>
                         )
                     }
                 </div>
             </div>
 
-            {envelope.bullets && envelope.bullets.length > 0 &&
+            {
+                envelope.bullets && envelope.bullets.length > 0 &&
                 <ul className='envelopeBullets'>
                     {envelope.bullets.map((b, i) => (
                         <li key={i}>{b}</li>
@@ -92,7 +94,8 @@ export default function Envelope({
                 </ul>
             }
 
-            {envelope.extra && envelope.extra.length > 0 &&
+            {
+                envelope.extra && envelope.extra.length > 0 &&
                 <details id={`${envelope.title} extra`}>
                     <summary>Additional Details</summary>
                     <ul className='envelopeBullets'>
@@ -108,6 +111,7 @@ export default function Envelope({
                     {
                         envelope.ctas.map(cta =>
                             <CTA
+                                key={cta.label}
                                 {...cta}
                             />
                         )
