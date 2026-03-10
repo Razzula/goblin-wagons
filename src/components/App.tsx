@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { useLocalStorage, useMediaQuery } from 'usehooks-ts'
 
 import SiteHeader from './common/layout/SiteHeader'
@@ -6,11 +6,12 @@ import SiteFooter from './common/layout/SiteFooter'
 import Container from './common/layout/Container'
 import HeroSection from './common/sections/HeroSection'
 import ContentSection from './common/sections/ContentSection'
+import { SiteConfig } from '../config'
 
 import './App.scss'
 
 // ----- CLIENT ----------------------
-import { siteConfig } from '../config/site'
+// import { defaultSiteConfig } from '../config/site'
 
 import './theme.scss'
 import './flavour.scss'
@@ -18,13 +19,51 @@ import './flavour.scss'
 
 function App(): ReactNode {
 
+    const [siteConfig, setSiteConfig] = useState<SiteConfig | undefined>(undefined);
+
     const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
     const [theme] = useLocalStorage<'dark' | 'light'>('theme', prefersDarkMode ? 'dark' : 'light');
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                const res = await fetch('./api/load', { signal: controller.signal }); // relative for PAGES
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                const type = res.headers.get('content-type');
+                if (!type?.includes('application/json')) {
+                    throw new Error('Unexpected response type');
+                }
+
+                const config = await res.json() as SiteConfig;
+                setSiteConfig(config);
+            }
+            catch (err) {
+                if ((err as Error).name === 'AbortError') {
+                    return;
+                }
+
+                console.error('Failed to load config', err);
+                // setSiteConfig(defaultSiteConfig);
+            }
+        }
+        load();
+
+        return () => controller.abort();
+    }, []);
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme
     }, [theme]);
 
+    if (siteConfig === undefined) {
+        return;
+    }
     return (
         <>
             {/* ----- CLIENT ---------------------- */}

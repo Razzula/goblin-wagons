@@ -4,6 +4,7 @@ import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css';
 import { CardItem } from '../../../config';
 import { Tag } from './ContentSection';
 import CTA from '../CTA';
+import RichText from '../../../utils/RichText';
 
 type CardProps = {
     card: CardItem;
@@ -115,7 +116,9 @@ export default function Card({
             }
             {card.content && card.content.length > 0 &&
                 card.content.map((c, i) =>
-                    <p key={i} className='cardContent'>{c}</p>
+                    <p key={i} className='cardContent'>
+                        <RichText parts={c} />
+                    </p>
                 )
             }
 

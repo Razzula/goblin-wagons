@@ -92,3 +92,15 @@ const robots = robotsTemplate
     .replace('<!--domain-->', meta.url);
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robots, 'utf8');
 console.log('Generated robots');
+
+// --- SECURITY ---
+const securityTemplate = fs.readFileSync(
+    path.join(publicDir, 'security.txt'),
+    'utf8',
+);
+
+const security = securityTemplate
+    .replace('<!--domain-->', meta.url)
+    .replace('<!--email-->', meta.email);
+fs.writeFileSync(path.join(distDir, 'security.txt'), security, 'utf8');
+console.log('Generated security');

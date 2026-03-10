@@ -1,0 +1,7 @@
+# security.txt for <!--domain-->
+# <!--domain-->security.txt
+
+Contact: mailto:<!--email-->
+Preferred-Languages: en
+Canonical: <!--domain-->security.txt
+Expires: 2027-01-01T00:00:00Z

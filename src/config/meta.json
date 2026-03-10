@@ -6,5 +6,6 @@
   "image": "<!--image-->",
   "colour": "<!--colour-->",
   "locale": "en_GB",
-  "robots": "index, follow"
+  "robots": "index, follow",
+  "email": "<!--email-->"
 }

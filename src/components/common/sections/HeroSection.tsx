@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 
 import { SectionConfig } from '../../../config';
 import CTA from '../CTA';
+import RichText from '../../../utils/RichText';
 
 import './HeroSection.scss'
 
@@ -29,7 +30,7 @@ export default function HeroSection({
                     {content && content.length > 0 &&
                         content.map((c, i) =>
                             <p key={i} className='heroContent'>
-                                {c}
+                                <RichText parts={c} />
                             </p>
                         )
                     }

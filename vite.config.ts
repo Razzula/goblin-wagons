@@ -27,5 +27,5 @@ export default defineConfig({
             },
         },
     },
-    base: './', // relative base path for subroute sites
+    // base: './', // relative base path for subroute sites
 });

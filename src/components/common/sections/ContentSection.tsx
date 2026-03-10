@@ -5,6 +5,7 @@ import Envelope from './Envelope';
 import { getSymbolURL } from '../../symbols';
 import { CardItem, SectionConfig } from '../../../config';
 import CTA from '../CTA';
+import RichText from '../../../utils/RichText';
 
 import './ContentSection.scss';
 
@@ -55,7 +56,9 @@ export default function ContentSection({
             <div className='contentSectionBody'>
                 {
                     content?.map((c, i) =>
-                        <p key={i} className='contentSectionText'>{c}</p>
+                        <p key={i} className='contentSectionText'>
+                            <RichText parts={c} />
+                        </p>
                     )
                 }
                 {cards && cards.length > 0 &&

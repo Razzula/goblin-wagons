@@ -1,4 +1,5 @@
 import { CardItem } from '../../../config';
+import RichText from '../../../utils/RichText';
 import CTA from '../CTA';
 import { Tag } from './ContentSection';
 
@@ -79,7 +80,9 @@ export default function Envelope({
                     }
                     {envelope.content && envelope.content.length > 0 &&
                         envelope.content.map((c, i) =>
-                            <p key={i} className='envelopeContent'>{c}</p>
+                            <p key={i} className='envelopeContent'>
+                                <RichText parts={c} />
+                            </p>
                         )
                     }
                 </div>

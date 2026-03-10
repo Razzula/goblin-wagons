@@ -1,6 +1,6 @@
 import { SiteConfig } from "../config";
 
-export const siteConfig: SiteConfig = {
+export const defaultSiteConfig: SiteConfig = {
     siteName: 'Web Page Demo',
     siteLogo: 'https://razzula.uk/favicon.png',
     copyright: {
@@ -240,7 +240,11 @@ export const siteConfig: SiteConfig = {
             title: 'Want more?',
             maxCards: { client: Infinity, server: Infinity, },
             content: [
-                <span>Take a look at what's possible with a <strong>Bespoke Website</strong>, designed and built by Jack to your specifications.</span>,
+                [
+                    "Take a look at what's possible with a ",
+                    { strong: 'Bespoke Website' },
+                    ', designed and built by Jack to your specifications.',
+                ],
             ],
             cards: [
                 {
