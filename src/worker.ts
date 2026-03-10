@@ -1,5 +1,4 @@
-import { SiteConfig } from './config';
-import { defaultSiteConfig } from './config/site';
+import { protectedRoutes, publicRoutes } from './workers/api';
 
 /**
  * Welcome to Cloudflare Workers! This is your first worker.
@@ -21,21 +20,9 @@ export default {
 			// 	});
 			// }
 
-			if (pathname === '/api/load') {
-				const key = 'content';
-
-				let config = await env.PAGES_CMS_KV.get(key, 'json') as SiteConfig | null;
-				if (!config) {
-					// instantiate default config
-					config = defaultSiteConfig;
-					await env.PAGES_CMS_KV.put(key, JSON.stringify(config));
-					console.log('Seeded config from static defaults.');
-				}
-				console.log(config ? 'Config loaded.' : 'No config found.');
-
-				return new Response(JSON.stringify(config), {
-					headers: { 'content-type': 'application/json' }
-				});
+			const handler = {...publicRoutes, ...protectedRoutes}[pathname];
+			if (handler) {
+				return handler(request, env, url);
 			}
 
 			return new Response('Not found', { status: 404 });

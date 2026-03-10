@@ -38,6 +38,12 @@ body {
     color: var(--text-primary);
 }
 
+#appRoot {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
 h1,
 h2,
 strong {

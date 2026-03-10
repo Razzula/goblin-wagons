@@ -34,6 +34,11 @@
       "preview_id": "df21c88c699549799087e8848e0f0221",
     }
   ],
+  "vars": {
+    "ADMIN_USERNAME": "CHANGEME",
+    "ADMIN_PASSWORD": "CHANGEME",
+    "ADMIN_SESSION_SECRET": "CHANGEME"
+  },
   "compatibility_date": "2026-03-06",
   "observability": {
     "enabled": true,
