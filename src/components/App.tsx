@@ -1,22 +1,23 @@
-import { ReactNode, useEffect, useState } from 'react'
-import { useLocalStorage, useMediaQuery } from 'usehooks-ts'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ReactNode, useEffect, useState } from 'react';
+import { useLocalStorage, useMediaQuery } from 'usehooks-ts';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import SiteHeader from './common/layout/SiteHeader'
-import SiteFooter from './common/layout/SiteFooter'
-import Container from './common/layout/Container'
-import HeroSection from './common/sections/HeroSection'
-import ContentSection from './common/sections/ContentSection'
-import { SiteConfig } from '../config'
-import Admin from './Admin'
+import SiteHeader from './common/layout/SiteHeader';
+import SiteFooter from './common/layout/SiteFooter';
+import Container from './common/layout/Container';
+import HeroSection from './common/sections/HeroSection';
+import ContentSection from './common/sections/ContentSection';
+import { SiteConfig } from '../config';
+import Admin from './Admin';
+import PrivacyPolicy from './privacy/PrivacyPolicy';
 
 import './App.scss'
 
 // ----- CLIENT ----------------------
-import { defaultSiteConfig } from '../config/site'
+import { defaultSiteConfig } from '../config/site';
 
-import './theme.scss'
-import './flavour.scss'
+import './theme.scss';
+import './flavour.scss';
 // -----------------------------------
 
 function App(): ReactNode {
@@ -121,8 +122,33 @@ function App(): ReactNode {
                         />
                     </div>
                 } />
+                <Route path='/privacy' element={
+                    <div id='appRoot'>
+                        <SiteHeader
+                            sticky={true}
+                            hideAtTop={false}
+
+                            siteName={siteConfig.siteName}
+                            siteLogo={siteConfig.siteLogo}
+                            navItems={[]}
+                            links={siteConfig.links}
+                        />
+                        <main id='mainContent'>
+                            <div id='wrapper'>
+                                <div className='container'>
+                                    <PrivacyPolicy />
+                                </div>
+                            </div>
+                        </main>
+                        <SiteFooter
+                            links={siteConfig.links}
+                            copyright={siteConfig.copyright ?? { 'Content': siteConfig.siteName, 'Website': 'Razzula' }}
+                            accredit={siteConfig.accredit}
+                        />
+                    </div>
+                } />
             </Routes >
-        </BrowserRouter>
+        </BrowserRouter >
     );
 }
 

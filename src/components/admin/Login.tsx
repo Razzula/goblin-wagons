@@ -2,6 +2,8 @@ import { AdminProps } from "../Admin";
 import SiteFooter from "../common/layout/SiteFooter";
 import SiteHeader from "../common/layout/SiteHeader";
 
+import './Login.scss';
+
 export function Login({ siteConfig }: AdminProps) {
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -46,6 +48,9 @@ export function Login({ siteConfig }: AdminProps) {
                     <button type='submit'>Login</button>
                 </form>
             </div>
+            <span className='policy'>
+                This login uses a strictly necessary cookie to maintain your session. For more information, see the <a href="/privacy">Privacy Policy</a>.
+            </span>
             <SiteFooter
                 links={[
                     {

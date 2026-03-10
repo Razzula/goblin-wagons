@@ -3,6 +3,8 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { minify } from 'html-minifier-terser'
 
+import { siteMeta } from '../src/config/meta.js';
+
 function escapeHtml(value) {
     return value
         .replace(/&/g, '&amp;')
@@ -13,9 +15,6 @@ function escapeHtml(value) {
 
 const distDir = path.resolve('dist');
 const publicDir = path.resolve('public');
-
-const metaPath = path.resolve('./src/config/meta.json');
-const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 
 const buildDate = new Date().toISOString().slice(0, 10);
 
@@ -28,31 +27,31 @@ const mod = await import(pathToFileURL(serverEntry));
 const appHTML = mod.render();
 
 const metaTags = `
-<link rel="canonical" href="${escapeHtml(meta.url)}">
-<meta name="robots" content="${escapeHtml(meta.robots)}">
-<meta name="theme-color" content="${escapeHtml(meta.colour)}">
-<meta name="description" content="${escapeHtml(meta.description)}" />
+<link rel="canonical" href="${escapeHtml(siteMeta.url)}">
+<meta name="robots" content="${escapeHtml(siteMeta.robots)}">
+<meta name="theme-color" content="${escapeHtml(siteMeta.colour)}">
+<meta name="description" content="${escapeHtml(siteMeta.description)}" />
 
-<meta property="og:title" content="${escapeHtml(meta.title)}" />
-<meta property="og:description" content="${escapeHtml(meta.description)}" />
-<meta property="og:image" content="${escapeHtml(meta.image)}" />
-<meta property="og:url" content="${escapeHtml(meta.url)}" />
+<meta property="og:title" content="${escapeHtml(siteMeta.title)}" />
+<meta property="og:description" content="${escapeHtml(siteMeta.description)}" />
+<meta property="og:image" content="${escapeHtml(siteMeta.image)}" />
+<meta property="og:url" content="${escapeHtml(siteMeta.url)}" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="${escapeHtml(meta.site)}">
-<meta property="og:locale" content="${escapeHtml(meta.locale)}">
+<meta property="og:site_name" content="${escapeHtml(siteMeta.site)}">
+<meta property="og:locale" content="${escapeHtml(siteMeta.locale)}">
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="${escapeHtml(meta.title)}" />
-<meta name="twitter:description" content="${escapeHtml(meta.description)}" />
-<meta name="twitter:image" content="${escapeHtml(meta.image)}" />
+<meta name="twitter:title" content="${escapeHtml(siteMeta.title)}" />
+<meta name="twitter:description" content="${escapeHtml(siteMeta.description)}" />
+<meta name="twitter:image" content="${escapeHtml(siteMeta.image)}" />
 `;
 
 let html = indexTemplate;
 html = html.replace('<!--app-html-->', appHTML);
 console.log('Injected App');
-html = html.replace('<!--title-->', meta.title);
+html = html.replace('<!--title-->', siteMeta.title);
 console.log('Injected title');
 html = html.replace('<!--meta-tags-->', metaTags);
 console.log('Injected meta');
@@ -77,7 +76,7 @@ const sitemapTemplate = fs.readFileSync(
 );
 
 const sitemap = sitemapTemplate
-    .replace('<!--domain-->', meta.url)
+    .replace('<!--domain-->', siteMeta.url)
     .replace('<!--build-time-->', buildDate);
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 console.log('Generated sitemap');
@@ -89,7 +88,7 @@ const robotsTemplate = fs.readFileSync(
 );
 
 const robots = robotsTemplate
-    .replace('<!--domain-->', meta.url);
+    .replace('<!--domain-->', siteMeta.url);
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robots, 'utf8');
 console.log('Generated robots');
 
@@ -100,7 +99,7 @@ const securityTemplate = fs.readFileSync(
 );
 
 const security = securityTemplate
-    .replace('<!--domain-->', meta.url)
-    .replace('<!--email-->', meta.email);
+    .replace('<!--domain-->', siteMeta.url)
+    .replace('<!--email-->', siteMeta.email);
 fs.writeFileSync(path.join(distDir, 'security.txt'), security, 'utf8');
 console.log('Generated security');

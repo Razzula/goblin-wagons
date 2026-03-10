@@ -28,7 +28,7 @@ export async function handleAdminSave(request: Request, env: Env): Promise<Respo
     }
 
     // TODO validate config properly before saving
-    await env.PAGES_CMS_KV.put(CONTENT_KEY, JSON.stringify(config));
+    await env.CMS_KV.put(CONTENT_KEY, JSON.stringify(config));
 
     return new Response(JSON.stringify({ ok: true }), {
         status: 200,
@@ -41,11 +41,10 @@ export async function handleAdminSave(request: Request, env: Env): Promise<Respo
 // -----------------------------------
 
 async function getCmsContent(env: Env): Promise<SiteConfig> {
-    let config = await env.PAGES_CMS_KV.get(CONTENT_KEY, 'json') as SiteConfig | null;
+    let config = await env.CMS_KV.get(CONTENT_KEY, 'json') as SiteConfig | null;
     if (!config) {
         // instantiate default config
         config = defaultSiteConfig;
-        await env.PAGES_CMS_KV.put(CONTENT_KEY, JSON.stringify(config));
         console.log('Seeded config from static defaults.');
     }
     console.log(config ? 'Config loaded.' : 'No config found.');

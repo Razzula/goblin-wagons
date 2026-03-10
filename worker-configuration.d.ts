@@ -6,7 +6,7 @@ declare namespace Cloudflare {
 		mainModule: typeof import("./src/worker");
 	}
 	interface Env {
-		PAGES_CMS_KV: KVNamespace;
+		CMS_KV: KVNamespace;
 		ASSETS: Fetcher;
 		ADMIN_USERNAME: "CHANGEME";
 		ADMIN_PASSWORD: "CHANGEME";

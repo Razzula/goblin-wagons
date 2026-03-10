@@ -4,8 +4,6 @@ import { SiteConfig } from '../config';
 import { Editor } from './admin/Editor';
 import { Login } from './admin/Login';
 
-import './Admin.scss';
-
 export type AdminProps = {
     siteConfig: SiteConfig;
 }
