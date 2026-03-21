@@ -73,16 +73,7 @@ export async function isAuthenticated(request: Request, env: Env): Promise<boole
         return false;
     }
 
-    const data = new TextEncoder().encode(
-        `${timestamp}:${env.ADMIN_SESSION_SECRET}`
-    );
-
-    const digest = await crypto.subtle.digest('SHA-256', data);
-
-    const expectedSignature = Array.from(new Uint8Array(digest))
-        .map((b) => b.toString(16).padStart(2, '0'))
-        .join('');
-
+    const expectedSignature = await createSignature(env, timestamp);
     if (signature !== expectedSignature) {
         return false;
     }
@@ -113,6 +104,11 @@ function clearSessionCookie(): string {
 
 async function createSessionToken(env: Env): Promise<string> {
     const timestamp = Date.now().toString();
+    const signature = await createSignature(env, timestamp);
+    return `${timestamp}.${signature}`;
+}
+
+async function createSignature(env: Env, timestamp: string) {
     const data = new TextEncoder().encode(
         `${timestamp}:${env.ADMIN_SESSION_SECRET}`
     );
@@ -121,8 +117,7 @@ async function createSessionToken(env: Env): Promise<string> {
     const signature = Array.from(new Uint8Array(digest))
         .map((b) => b.toString(16).padStart(2, '0'))
         .join('');
-
-    return `${timestamp}.${signature}`;
+    return signature;
 }
 
 function getCookie(request: Request, name: string): string | null {

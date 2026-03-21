@@ -1,9 +1,11 @@
 import { SESSION_COOKIE_NAME } from '../../config/auth';
-import { siteMeta } from '../../config/meta';
+import { defaultSiteConfig } from '../../config/site';
 
 import './PrivacyPolicy.scss';
 
 function PrivacyPolicy() {
+    const siteMeta = defaultSiteConfig.meta;
+    
     return (
         <div>
             <h1>Privacy Policy</h1>

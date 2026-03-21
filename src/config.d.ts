@@ -15,6 +15,7 @@ export type CTAItem = {
     type: 'href' | 'button';
     href: string;
     external?: boolean;
+    onClick?: () => void;
 };
 
 export type CardItem = {
@@ -40,11 +41,19 @@ export type CardItem = {
     period?: string;
 };
 
-export type SectionConfig = {
+export type SectionConfig = (
+    | ContentSectionConfig
+    | SubPageSectionConfig
+);
+
+type BaseSection = {
     id: string;
+};
+
+export type ContentSectionConfig = BaseSection & {
+    type: ContentType;
     title?: string;
     subtitle?: string;
-    type: string;
     classification?: string;
     maxCards?: {
         client: number;
@@ -54,6 +63,24 @@ export type SectionConfig = {
     cards?: CardItem[];
     content?: RichTextPart[] | RichTextPart[][];
     ctas?: CTAItem[];
+    form?: FormField[];
+};
+
+type ContentType = (
+    | 'text'
+    | 'hero'
+    | 'cards'
+    | 'envelopes'
+    | 'form'
+    | 'admin'
+    | 'privacy'
+    // ----- CLIENT ----------------------
+    // -----------------------------------
+);
+
+export type SubPageSectionConfig = BaseSection & {
+    type: 'page';
+    pages: Record<string, PageConfig>;
 };
 
 export type Link = {
@@ -63,12 +90,19 @@ export type Link = {
     external?: boolean;
 };
 
+export type PageConfig = {
+    siteName?: string;
+    nav: NavItem[];
+    sections: SectionConfig[];
+    links?: Link[];
+    meta: PageMeta;
+};
+
 export type SiteConfig = {
     siteName: string;
     siteLogo?: string;
+    pages: Record<string, PageConfig>;
     copyright?: Record<string, string>;
-    nav: NavItem[];
-    sections: SectionConfig[];
     links: Link[];
     accredit?: {
         creditee: string;
@@ -77,4 +111,20 @@ export type SiteConfig = {
         blurb?: string;
         icon?: string;
     };
+    meta: Required<PageMeta>
+};
+
+type CoreMeta = {
+    title: string;
+    description: string;
+};
+
+export type PageMeta = CoreMeta & {
+    url?: string;
+    site?: string;
+    image?: string;
+    colour?: string;
+    locale?: string;
+    robots?: string;
+    email?: string;
 };

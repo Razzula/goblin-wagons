@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist/ssr && node scripts/prerender.mjs",
+    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist/ssr && bun scripts/prerender.mts",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "bun run build && bunx wrangler dev",
     "deploy": "bun run build && bunx wrangler deploy"
@@ -19,11 +19,13 @@
     "react-dom": "^18.3.1",
     "react-lite-youtube-embed": "^3.5.1",
     "react-router-dom": "^7.13.1",
+    "stripe": "^20.4.1",
     "usehooks-ts": "^3.1.1"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.26.1",
     "@cloudflare/vitest-pool-workers": "^0.12.20",
+    "@types/html-minifier-terser": "^7.0.2",
     "@types/node": "^25.3.5",
     "@types/react": "^18.3.28",
     "@types/react-dom": "^18.3.7",
@@ -39,6 +41,6 @@
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
     "vite-plugin-svgr": "^4.5.0",
-    "wrangler": "^4.71.0"
+    "wrangler": "^4.76.0"
   }
 }

@@ -1,17 +1,18 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { useLocalStorage, useMediaQuery } from 'usehooks-ts';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import SiteHeader from './common/layout/SiteHeader';
 import SiteFooter from './common/layout/SiteFooter';
 import Container from './common/layout/Container';
 import HeroSection from './common/sections/HeroSection';
 import ContentSection from './common/sections/ContentSection';
-import { SiteConfig } from '../config';
+import { PageConfig, SiteConfig } from '../config';
 import Admin from './Admin';
-import PrivacyPolicy from './privacy/PrivacyPolicy';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import { resolvePageConfig } from '../utils/pages';
 
-import './App.scss'
+import './App.scss';
 
 // ----- CLIENT ----------------------
 import { defaultSiteConfig } from '../config/site';
@@ -22,7 +23,11 @@ import './flavour.scss';
 
 function App(): ReactNode {
 
-    const [siteConfig, setSiteConfig] = useState<SiteConfig | undefined>(undefined);
+    const [siteConfig, setSiteConfig] = useState<SiteConfig>(defaultSiteConfig);
+
+    const location = useLocation();
+    const resolved = resolvePageConfig(siteConfig, location.pathname);
+    const pageConfig: PageConfig = resolved.page;
 
     const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
     const [theme] = useLocalStorage<'dark' | 'light'>('theme', prefersDarkMode ? 'dark' : 'light');
@@ -64,92 +69,105 @@ function App(): ReactNode {
         document.documentElement.dataset.theme = theme
     }, [theme]);
 
-    if (siteConfig === undefined) {
+    if (siteConfig === undefined || pageConfig === undefined) {
         return;
     }
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path='*' element={
-                    <>
-                        {/* ----- CLIENT ---------------------- */}
-                        {/* <CustomScripts /> */}
-                        {/* ----------------------------------- */}
+        <>
+            {/* ----- CLIENT ---------------------- */}
+            {/* <CustomScripts /> */}
+            {/* ----------------------------------- */}
 
-                        <div id='appRoot'>
-                            <SiteHeader
-                                sticky={true}
-                                hideAtTop={false}
+            <div id='appRoot'>
+                <SiteHeader
+                    sticky={true}
+                    hideAtTop={false}
 
-                                siteName={siteConfig.siteName}
-                                siteLogo={siteConfig.siteLogo}
-                                navItems={siteConfig.nav}
-                                links={siteConfig.links}
-                            />
+                    siteName={resolved.siteName ?? siteConfig.siteName}
+                    siteLogo={siteConfig.siteLogo}
+                    navItems={resolved.nav ?? pageConfig.nav}
+                    links={resolved.links ?? siteConfig.links}
+                />
 
-                            <main id='mainContent'>
-                                <div id='wrapper'>
-                                    {siteConfig.sections.map(section => (
-                                        section.type === 'hero'
-                                            ? (
-                                                <HeroSection key={section.id}
-                                                    {...section}
-                                                />
-                                            )
-                                            : (
-                                                <Container key={section.id}>
-                                                    <ContentSection
-                                                        {...section}
-                                                    />
-                                                </Container>
-                                            )
-                                    ))}
-                                </div>
-                            </main>
-
-                            <SiteFooter
-                                links={siteConfig.links}
-                                copyright={siteConfig.copyright ?? { 'Content': siteConfig.siteName, 'Website': 'Razzula' }}
-                                accredit={siteConfig.accredit}
-                            />
-                        </div>
-                    </>
-                } />
-                <Route path='/admin' element={
-                    <div id='appRoot'>
-                        <Admin
+                <main id='mainContent'>
+                    <div id='wrapper'>
+                        <PageRenderer
                             siteConfig={siteConfig}
+                            page={pageConfig}
+                            path={location.pathname}
                         />
                     </div>
-                } />
-                <Route path='/privacy' element={
-                    <div id='appRoot'>
-                        <SiteHeader
-                            sticky={true}
-                            hideAtTop={false}
+                </main>
 
-                            siteName={siteConfig.siteName}
-                            siteLogo={siteConfig.siteLogo}
-                            navItems={[]}
-                            links={siteConfig.links}
-                        />
-                        <main id='mainContent'>
-                            <div id='wrapper'>
-                                <div className='container'>
-                                    <PrivacyPolicy />
-                                </div>
-                            </div>
-                        </main>
-                        <SiteFooter
-                            links={siteConfig.links}
-                            copyright={siteConfig.copyright ?? { 'Content': siteConfig.siteName, 'Website': 'Razzula' }}
-                            accredit={siteConfig.accredit}
-                        />
-                    </div>
-                } />
-            </Routes >
-        </BrowserRouter >
+                <SiteFooter
+                    links={resolved.links ?? siteConfig.links}
+                    copyright={siteConfig.copyright ?? { 'Content': siteConfig.siteName, 'Website': 'Razzula' }}
+                    accredit={siteConfig.accredit}
+                />
+            </div>
+        </>
     );
 }
 
-export default App
+export default App;
+
+function PageRenderer({
+    siteConfig,
+    page,
+    path,
+}: {
+    siteConfig: SiteConfig,
+    page: PageConfig;
+    path: string;
+}) {
+    return (
+        <>
+            {page.sections.map(section => {
+                if (section.type === 'hero') {
+                    return <HeroSection key={section.id} {...section} />;
+                }
+
+                if (section.type === 'page') {
+                    const subPath = path.split('/').filter(Boolean)[0] ?? '*';
+
+                    const nextPage =
+                        section.pages[subPath] ??
+                        section.pages['*'];
+
+                    return (
+                        <PageRenderer
+                            key={section.id}
+                            siteConfig={siteConfig}
+                            page={nextPage}
+                            path={path.replace(`/${subPath}`, '')}
+                        />
+                    );
+                }
+
+                if (section.type === 'admin') {
+                    return (
+                        <Admin
+                            siteConfig={siteConfig}
+                        />
+                    );
+                }
+                
+                if (section.type === 'privacy') {
+                    return (
+                        <Container key={section.id}>
+                            <PrivacyPolicy key={section.id} {...section} />
+                        </Container>
+                    );
+                }
+
+                return (
+                    <Container key={section.id}>
+                        <ContentSection
+                            {...section}
+                        />
+                    </Container>
+                );
+            })}
+        </>
+    );
+}

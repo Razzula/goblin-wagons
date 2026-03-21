@@ -1,12 +1,12 @@
 import { ReactNode } from 'react'
 
-import { SectionConfig } from '../../../config';
+import { ContentSectionConfig } from '../../../config';
 import CTA from '../CTA';
 import RichText from '../../../utils/RichText';
 
 import './HeroSection.scss'
 
-type HeroProps = SectionConfig & {
+type HeroProps = ContentSectionConfig & {
 }
 
 export default function HeroSection({

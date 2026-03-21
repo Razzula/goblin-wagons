@@ -13,6 +13,8 @@ export const publicRoutes: Record<string, Handler> = {
 export const protectedRoutes: Record<string, Handler> = {
 	'/api/admin/session': handleAdminSession,
 	'/api/admin/logout': enforceAuth(handleAdminLogout),
+	// '/api/contact': sendEmail,
+	// '/api/checkout': createCheckoutSession,
 	
 	'/api/admin/save': enforceAuth(handleAdminSave),
 };

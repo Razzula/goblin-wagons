@@ -3,13 +3,13 @@ import { ReactNode } from 'react';
 import Card from './Card';
 import Envelope from './Envelope';
 import { getSymbolURL } from '../../symbols';
-import { CardItem, SectionConfig } from '../../../config';
+import { CardItem, ContentSectionConfig } from '../../../config';
 import CTA from '../CTA';
 import RichText from '../../../utils/RichText';
 
 import './ContentSection.scss';
 
-type ContentSectionProps = SectionConfig & {
+type ContentSectionProps = ContentSectionConfig & {
 }
 
 export default function ContentSection({
@@ -24,7 +24,7 @@ export default function ContentSection({
             ?.slice(0, getMaxCards(maxCards, cards)) ?? [];
 
     function getMaxCards(
-        maxCards: SectionConfig['maxCards'] | undefined,
+        maxCards: ContentSectionConfig['maxCards'] | undefined,
         total?: CardItem[],
     ): number {
         if (total === undefined) {

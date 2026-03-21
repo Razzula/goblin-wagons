@@ -1,34 +1,13 @@
-import { SiteConfig } from "../config";
+import { PageConfig } from '../../config';
 
-export const defaultSiteConfig: SiteConfig = {
-    siteName: 'Web Page Demo',
-    siteLogo: 'https://razzula.uk/favicon.png',
-    copyright: {
-        // 'Content': '...',
-        // 'Website': 'Jack Gillespie',
-        '': 'Jack Gillespie',
-    },
+export const profilePage: PageConfig = {
+    siteName: '~/razzula',
 
     nav: [
         { label: 'Web Page Demo', id: 'hero' },
         { label: 'Want More?', id: 'razzula.uk' },
     ],
-
     sections: [
-        {
-            id: 'hero',
-            type: 'hero',
-            title: 'Jack Gillespie',
-            subtitle: 'Software Developer',
-            content: [
-                'Software developer with production experience at CERN and a strong academic background, delivering backend systems, data-intensive platforms, and full-stack web applications.',
-            ],
-            ctas: [{
-                label: 'Get in touch',
-                type: 'button',
-                href: 'razzula.uk',
-            }],
-        },
         {
             id: 'services',
             title: 'Services',
@@ -39,7 +18,7 @@ export const defaultSiteConfig: SiteConfig = {
         },
         {
             id: 'skills',
-            type: 'skills',
+            type: 'text',
             title: 'How can I help?',
             content: [
                 'See projects and specific examples of work, below.',
@@ -264,32 +243,8 @@ export const defaultSiteConfig: SiteConfig = {
         },
     ],
 
-    links: [
-        {
-            label: 'razzula@proton.me',
-            href: 'mailto:razzula@proton.me',
-            icon: '/symbols/envelope.svg',
-            external: true,
-        },
-        {
-            label: 'linkedin.com/in/jack-c-gillespie',
-            href: 'https://www.linkedin.com/in/jack-c-gillespie/',
-            icon: '/symbols/linkedin.svg',
-            external: true,
-        },
-        {
-            label: 'github.com/Razzula',
-            href: 'https://github.com/Razzula',
-            icon: '/symbols/github.svg',
-            external: true,
-        },
-    ],
-
-    accredit: {
-        creditee: 'Razzula',
-        credit: 'Built and Hosted',
-        url: 'https://razzula.uk',
-        blurb: 'Freelance software developer with production experience at CERN, delivering backend systems, data-intensive platforms, and full-stack web applications.',
-        icon: 'https://razzula.uk/favicon.png',
+    meta: {
+        title: 'Jack Gillespie',
+        description: 'Software developer with production experience at CERN and a strong academic background, delivering backend systems, data-intensive platforms, and full-stack web applications.',
     },
-}
+};
