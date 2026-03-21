@@ -13,10 +13,10 @@ export async function handleAdminLogin(request: Request, env: Env): Promise<Resp
 
     // validate credentials
     const { username, password } = body;
-    if (
-        username !== env.ADMIN_USERNAME ||
-        password !== env.ADMIN_PASSWORD
-    ) {
+    const hashedPassword = password ? await hash(password) : password;
+
+    const isAdminValid = (username === env.ADMIN_USERNAME) && (hashedPassword === env.ADMIN_PASSWORD);
+    if (!isAdminValid) {
         return new Response('Invalid credentials', { status: 401 });
     }
     // enforce non-defaults
@@ -29,7 +29,10 @@ export async function handleAdminLogin(request: Request, env: Env): Promise<Resp
         return new Response('Admin panel not configured', { status: 400 });
     }
 
-    const token = await createSessionToken(env);
+    const token = await createSessionToken(
+        env.ADMIN_USERNAME,
+        env.ADMIN_SESSION_SECRET,
+    );
     return new Response(JSON.stringify({ ok: true }), {
         status: 200,
         headers: {
@@ -73,7 +76,7 @@ export async function isAuthenticated(request: Request, env: Env): Promise<boole
         return false;
     }
 
-    const expectedSignature = await createSignature(env, timestamp);
+    const expectedSignature = await createSignature(env.ADMIN_USERNAME, timestamp, env.ADMIN_SESSION_SECRET);
     if (signature !== expectedSignature) {
         return false;
     }
@@ -102,17 +105,18 @@ function clearSessionCookie(): string {
     return `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
 }
 
-async function createSessionToken(env: Env): Promise<string> {
+async function createSessionToken(username: string, secret: string): Promise<string> {
     const timestamp = Date.now().toString();
-    const signature = await createSignature(env, timestamp);
+    const signature = await createSignature(username, timestamp, secret);
     return `${timestamp}.${signature}`;
 }
 
-async function createSignature(env: Env, timestamp: string) {
-    const data = new TextEncoder().encode(
-        `${timestamp}:${env.ADMIN_SESSION_SECRET}`
-    );
+async function createSignature(username: string, timestamp: string, secret: string) {
+    return hash(`${username}:${timestamp}:${secret}`);
+}
 
+async function hash(value: string): Promise<string> {
+    const data = new TextEncoder().encode(value);
     const digest = await crypto.subtle.digest('SHA-256', data);
     const signature = Array.from(new Uint8Array(digest))
         .map((b) => b.toString(16).padStart(2, '0'))
