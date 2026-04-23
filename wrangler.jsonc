@@ -29,9 +29,9 @@
   },
   "kv_namespaces": [
     {
-      "binding": "CMS_KV",
-      "id": "CHANGEME",
-      "preview_id": "CHANGEME",
+      "binding": "PAGES_CMS_KV",
+      "id": "274ae2eb07ff4beb804ec8522b5cc70e",
+      "preview_id": "df21c88c699549799087e8848e0f0221",
     }
   ],
   "vars": {
