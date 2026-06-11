@@ -1,3 +1,10 @@
+# goblins-wagons
+
+### Scripts
+```sh
+$ bunx wrangler d1 migrations apply goblin-wagons
+```
+
 # razzula.github.io/site-template
 
 ## Template & Upstream Model (For Client Repositories)
@@ -9,8 +16,9 @@ If you are viewing this README inside a client repository, this project was orig
 Recommended update workflow:
 
 ```bash
-git fetch upstream
-git merge upstream/main
+$ git remote add upstream git@github.com:Razzula/site-template.git
+$ git fetch upstream
+$ git merge upstream/main
 ```
 
 Client repositories should:

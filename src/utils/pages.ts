@@ -23,16 +23,16 @@ function traverse(
         siteName?: string;
     };
 } {
-    let currentMeta: {
+    const currentMeta: {
         nav?: NavItem[];
         links?: Link[];
         siteName?: string;
     } = {};
-    
+
     if (page.nav) currentMeta.nav = page.nav;
     if (page.links) currentMeta.links = page.links;
     if (page.siteName) currentMeta.siteName = page.siteName;
-    
+
     const subPath = path.split('/').filter(Boolean)[0] ?? '*';
     const segments = subPath.split('/');
     if (segments.length === 0) {

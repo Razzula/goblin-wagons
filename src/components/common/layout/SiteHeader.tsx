@@ -1,9 +1,11 @@
 import { ReactNode, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { Link, NavItem } from '../../../config';
 import ThemeButton from '../theme/ThemeButton';
-import { handleScroll } from '../../../utils/common';
-import { SVGIcon } from '../SVGIcon';
+import { Me } from '../../../worker/api';
+import { Tooltip, TooltipTrigger } from '../widgets/Tooltip';
+import LogoutIcon from '../../../assets/icons/logout.svg?react';
 
 import './SiteHeader.scss';
 
@@ -15,15 +17,22 @@ type HeaderProps = {
 
     sticky: boolean;
     hideAtTop: boolean;
+
+    me: Me;
+    onLogout: () => void;
 }
 
 export default function SiteHeader({
-    siteName, siteLogo, navItems, links,
+    siteName,
     sticky = true,
     hideAtTop = false,
+
+    me,
+    onLogout,
 }: HeaderProps): ReactNode {
 
     const [atTop, setAtTop] = useState(true);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const onScroll = () => setAtTop(window.scrollY < 4);
@@ -43,21 +52,16 @@ export default function SiteHeader({
         >
             <div className='container siteHeaderInner'>
                 <div
-                    className='siteHeaderLeft clickable'
-                    onClick={(e) => handleScroll(e, 'hero')}
+                    className='siteHeaderLeft'
                 >
-                    <span
+                    {/* <span
                         className={`needle ${atTop ? 'south' : 'north'}`}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            handleScroll(e, atTop ? 'footer' : 'hero');
-                        }}
                         aria-label={atTop ? 'Jump to footer' : 'Back to top'}
                         role='button'
                         tabIndex={0}
                     >
-                    </span>
-                    {
+                    </span> */}
+                    {/* {
                         siteLogo &&
                         <img
                             className='siteLogo'
@@ -67,9 +71,15 @@ export default function SiteHeader({
                             fetchPriority='high'
                             loading='eager'
                         />
-                    }
-                    <span className='siteBrand' aria-label={siteName}>{siteName}</span>
-                    <div className='siteSocials'>
+                    } */}
+                    <span
+                        className='siteBrand clickable'
+                        aria-label={siteName}
+                        onClick={() => navigate('/')}
+                    >
+                        {siteName}
+                    </span>
+                    {/* <div className='siteSocials'>
                         {links.map((link) => (
                             <a
                                 key={link.href}
@@ -89,22 +99,41 @@ export default function SiteHeader({
                                 )}
                             </a>
                         ))}
-                    </div>
-                    <span className='divider right'>|</span>
+                    </div> */}
+                    {me && me.id &&
+                        <>
+                            <span className='divider right'>|</span>
+                            <Tooltip placement='right'>
+                                <TooltipTrigger>
+                                    <span className='siteUser'>
+                                        Hello, {me.username}!
+                                    </span>
+                                </TooltipTrigger>
+                                {/* <TooltipContent>
+                                    <p>Logout</p>
+                                </TooltipContent> */}
+                            </Tooltip>
+                            <span
+                                className='iconContainer exit clickable'
+                                onClick={onLogout}
+                            >
+                                <LogoutIcon />
+                            </span>
+                        </>
+                    }
                 </div>
 
-                <div className='siteHeaderCentre left'>
+                {/* <div className='siteHeaderCentre left'>
                     <nav className='siteNav' aria-label='Primary'>
                         {navItems.map(item => (
                             <a
                                 key={item.id} className='siteNavLink' href='#'
-                                onClick={(e) => handleScroll(e, item.id)}
                             >
                                 {item.label}
                             </a>
                         ))}
                     </nav>
-                </div>
+                </div> */}
 
                 <div className='siteHeaderRight'>
                     <ThemeButton />

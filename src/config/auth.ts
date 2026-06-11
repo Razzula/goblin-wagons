@@ -1,1 +1,1 @@
-export const SESSION_COOKIE_NAME = 'CHANGEME.admin';
+export const SESSION_COOKIE_NAME = 'gobbos.razzula.uk.auth';

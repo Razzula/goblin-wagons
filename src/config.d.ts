@@ -1,81 +1,11 @@
-export type RichTextPart =
-    | string
-    | { strong: string }
-    | { em: string }
-    | { link: { label: string; href: string; external?: boolean } };
-
 export type NavItem = {
     label: string;
     id: string;
 };
 
-export type CTAItem = {
-    label: string;
-    icon?: { src: string; placement: 'pre' | 'inner' };
-    type: 'href' | 'button';
-    href: string;
-    external?: boolean;
-    onClick?: () => void;
-};
-
-export type CardItem = {
-    id?: string;
-    title: string;
-    imageTitle?: string;
-    subtitle?: string;
-    logo?: string;
-
-    content?: RichTextPart[] | RichTextPart[][];
-    bullets?: string[];
-    extra?: string[];
-    tags?: { major: string[]; minor?: string[] };
-
-    colour?: string;
-    secondaryImage?: string;
-
-    href?: string;
-    external?: boolean;
-    ctas?: CTAItem[];
-    preview?: { type: 'iframe' | 'img' | 'youtube'; src: string };
-
-    period?: string;
-};
-
-export type SectionConfig = (
-    | ContentSectionConfig
-    | SubPageSectionConfig
-);
-
-type BaseSection = {
-    id: string;
-};
-
-export type ContentSectionConfig = BaseSection & {
-    type: ContentType;
-    title?: string;
-    subtitle?: string;
-    classification?: string;
-    maxCards?: {
-        client: number;
-        server: number;
-        isMobile?: number;
-    };
-    cards?: CardItem[];
-    content?: RichTextPart[] | RichTextPart[][];
-    ctas?: CTAItem[];
-    form?: FormField[];
-};
-
 type ContentType = (
-    | 'text'
-    | 'hero'
-    | 'cards'
-    | 'envelopes'
-    | 'form'
-    | 'admin'
+    | 'app'
     | 'privacy'
-    // ----- CLIENT ----------------------
-    // -----------------------------------
 );
 
 export type SubPageSectionConfig = BaseSection & {

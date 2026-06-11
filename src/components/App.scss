@@ -10,19 +10,19 @@
     // --viewport-height: 100vh;
 }
 
-body,
-.siteHeader,
-.siteFooter,
-.hero,
-.contentSection,
-.button,
-a {
-    transition:
-        background-color 500ms ease,
-        color 800ms ease,
-        border-color 200ms ease,
-        box-shadow 200ms ease;
-}
+// body,
+// .siteHeader,
+// .siteFooter,
+// .hero,
+// .contentSection,
+// .button,
+// a {
+//     transition:
+//         background-color 500ms ease,
+//         color 800ms ease,
+//         border-color 200ms ease,
+//         box-shadow 200ms ease;
+// }
 
 :root[data-theme='dark'] #theme-button [data-hidden-in='dark'] {
     display: none;
@@ -73,15 +73,9 @@ p {
 }
 
 button {
-    border-radius: 8px;
-    border: 2px solid transparent;
-    padding: 0.6em 1.2em;
     font-size: 1em;
     font-weight: 500;
     font-family: inherit;
-    cursor: pointer;
-    transition: border-color 0.25s;
-    margin: 4px;
 }
 
 button:focus,

@@ -1,61 +1,60 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "test",
-  "main": "src/worker.ts",
-  /**
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "goblins-wagons",
+    "main": "src/worker.ts",
+    /**
   * Bindings
   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
   * databases, object storage, AI inference, real-time communication and more.
   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
   */
-  "assets": {
-    /**
+    "assets": {
+        /**
      * Static Assets
      * https://developers.cloudflare.com/workers/static-assets/binding/
      */
-    /**
+        /**
      * Environment Variables
      * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
      * Note: Use secrets to store sensitive data.
      * https://developers.cloudflare.com/workers/configuration/secrets/
      */
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": [
-      "/admin/*",
-      "/api/*",
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": [
+            "/api/*",
+        ],
+        "html_handling": "none",
+    },
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "goblins-wagons",
+            // "database_id": "TODO",
+        }
     ],
-  },
-  "kv_namespaces": [
-    {
-      "binding": "PAGES_CMS_KV",
-      "id": "274ae2eb07ff4beb804ec8522b5cc70e",
-      "preview_id": "df21c88c699549799087e8848e0f0221",
-    }
-  ],
-  "vars": {
-    "ADMIN_USERNAME": "CHANGEME",
-    "ADMIN_PASSWORD": "CHANGEME",
-    "ADMIN_SESSION_SECRET": "CHANGEME",
-
-    "CONTACT_EMAIL": "CHANGEME",
-    "BREVO_API_KEY": "CHANGEME",
-
-    "STRIPE_API_KEY": "CHANGEME",
-  },
-  "compatibility_date": "2026-03-06",
-  "observability": {
-    "enabled": true,
-  },
-  "compatibility_flags": [
-    "nodejs_compat",
-  ],
-  /**
+    "kv_namespaces": [
+        {
+            "binding": "SESSIONS",
+            "id": "5110f35c5977490dbe722e4b09d2e21d",
+            // "preview_id": "TODO",
+        }
+    ],
+    // "vars": {
+    // },
+    "compatibility_date": "2026-03-06",
+    "observability": {
+        "enabled": true,
+    },
+    "compatibility_flags": [
+        "nodejs_compat",
+    ],
+    /**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
 	 */
-  /**
+    /**
 	 * Service Bindings (communicate between multiple Workers)
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
 	 */

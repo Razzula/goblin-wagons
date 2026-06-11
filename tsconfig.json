@@ -50,7 +50,7 @@
 	},
 	"include": [
 		"src",
-		"src/workers/**/*.ts",
+		"src/worker/**/*.ts",
 		"worker-configuration.d.ts"
 	],
 	"exclude": ["test"]

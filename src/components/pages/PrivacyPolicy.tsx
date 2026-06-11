@@ -5,7 +5,7 @@ import './PrivacyPolicy.scss';
 
 function PrivacyPolicy() {
     const siteMeta = defaultSiteConfig.meta;
-    
+
     return (
         <div>
             <h1>Privacy Policy</h1>
